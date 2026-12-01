@@ -34,7 +34,7 @@ abstract class Cihaz
             Console.WriteLine($"{Ad} zaten kapali");
             return;
         }
-        AcikMi = false; // Parlaklık / sıcaklık değerlerine dokunulmaz
+        AcikMi = false; // Saklanan parlaklık / sıcaklık değerlerine dokunulmaz
         Console.WriteLine($"{Ad} kapatildi");   
     }
 
@@ -43,7 +43,11 @@ abstract class Cihaz
 
 class Klima : Cihaz, IAyarlanabilir
 {
-    public int HedefSicaklik { get; private set; } = 24;
+    // Kapanmadan önceki sıcaklık burada saklanır, kapatınca kaybolmaz
+    private int kayitliSicaklik = 24;
+
+    // Kapalıyken 0, açıkken saklanan değer
+    public int HedefSicaklik => AcikMi ? kayitliSicaklik : 0;
 
     public Klima(int kimlik, string ad) : base(kimlik, ad) { }
 
@@ -53,11 +57,11 @@ class Klima : Cihaz, IAyarlanabilir
     {
         if (deger < 16 || deger > 30)
         {
-            Console.WriteLine("Sicaklik 16-30 °C arasinda olmalidir.");
+            Console.WriteLine("Sicaklik 16-30 Celcius arasinda olmalidir.");
             return false;
         }
-        HedefSicaklik = deger;
-        Console.WriteLine($"{Ad} hedef sicakligi {HedefSicaklik} °C yapildi.");
+        kayitliSicaklik = deger;
+        Console.WriteLine($"{Ad} hedef sicakligi {HedefSicaklik} Celcius yapildi.");
         return true;
     }
 
@@ -68,7 +72,11 @@ class Klima : Cihaz, IAyarlanabilir
 }
 class Lamba : Cihaz, IAyarlanabilir
 {
-    public int Parlaklik { get; private set; } = 50;
+    // Kapanmadan önceki parlaklık burada saklanır, kapatınca kaybolmaz
+    private int kayitliParlaklik = 50;
+
+    // Kapalıyken 0, açıkken saklanan değer
+    public int Parlaklik => AcikMi ? kayitliParlaklik : 0;
 
     public Lamba(int kimlik, string ad) : base(kimlik, ad) { }
 
@@ -81,7 +89,7 @@ class Lamba : Cihaz, IAyarlanabilir
             Console.WriteLine("Hata: Parlaklik 1-100 arasinda olmalidir. Deger degistirilmedi.");
             return false;
         }
-        Parlaklik = deger;
+        kayitliParlaklik = deger;
         Console.WriteLine($"{Ad} parlakligi %{Parlaklik} yapildi.");
         return true;
     }
