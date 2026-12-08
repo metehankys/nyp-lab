@@ -44,10 +44,10 @@ abstract class Cihaz
 class Klima : Cihaz, IAyarlanabilir
 {
     // Kapanmadan önceki sıcaklık burada saklanır, kapatınca kaybolmaz
-    private int kayitliSicaklik = 24;
+    private int kayitliSicaklik { get; set; } = 24;
 
     // Kapalıyken 0, açıkken saklanan değer
-    public int HedefSicaklik => AcikMi ? kayitliSicaklik : 0;
+    public int HedefSicaklik => AcikMi ? kayitliSicaklik : 0;   
 
     public Klima(int kimlik, string ad) : base(kimlik, ad) { }
 

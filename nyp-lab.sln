@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CihazYonetimProjesiH1", "Ci
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CihazYonetimProjesiH2", "CihazYonetimProjesiH2\CihazYonetimProjesiH2.csproj", "{2E7D73AA-DEF5-4A86-BBA0-19E01AA454BE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CihazYonetimProjesiH3", "CihazYonetimProjesiH3\CihazYonetimProjesiH3.csproj", "{E4A94093-43DC-4921-B82C-930DC7261EC2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{2E7D73AA-DEF5-4A86-BBA0-19E01AA454BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E7D73AA-DEF5-4A86-BBA0-19E01AA454BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E7D73AA-DEF5-4A86-BBA0-19E01AA454BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E4A94093-43DC-4921-B82C-930DC7261EC2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4A94093-43DC-4921-B82C-930DC7261EC2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4A94093-43DC-4921-B82C-930DC7261EC2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4A94093-43DC-4921-B82C-930DC7261EC2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
